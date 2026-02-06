@@ -5336,6 +5336,9 @@ class FindingsAssessment(Assessment):
         PENTEST = "pentest", "Pentest"
         AUDIT = "audit", "Audit"
         SELF_IDENTIFIED = "self_identified", "Self-identified"
+        VULN_SCAN = "vuln_scan", _("Vulnerability Scan")
+        THREAT_INTEL = "threat_intel", _("Threat Intelligence")
+        OTHER = "other", _("Other")
 
     owner = models.ManyToManyField(
         User,

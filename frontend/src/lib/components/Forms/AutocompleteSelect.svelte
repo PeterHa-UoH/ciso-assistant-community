@@ -422,8 +422,8 @@
 			{#each $value as val}
 				<input type="hidden" name={field} value={val} />
 			{/each}
-		{:else if $value}
-			<input type="hidden" name={field} value={$value} />
+		{:else}
+			<input type="hidden" name={field} value={$value ?? ''} />
 		{/if}
 
 		<MultiSelect
