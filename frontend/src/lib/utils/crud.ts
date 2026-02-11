@@ -314,12 +314,7 @@ export const URL_MODEL_MAP: ModelMap = {
 				disableCreate: true,
 				disableDelete: true
 			},
-			{
-				field: 'applied_controls',
-				urlModel: 'findings',
-				disableCreate: true,
-				disableDelete: true
-			},
+			{ field: 'applied_controls', urlModel: 'findings' },
 			{ field: 'applied_controls', urlModel: 'assets', disableCreate: true, disableDelete: true }
 		],
 		selectFields: [
