@@ -1,0 +1,17 @@
+[Unit]
+Description=CISO Assistant Frontend (SvelteKit adapter-node)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/ciso-assistant/frontend
+# Chọn user chạy frontend (ai đã build thì chạy user đó; thường ec2-user)
+User=ec2-user
+Group=ec2-user
+Environment="PORT=3030" "PUBLIC_BACKEND_API_URL=/api"
+ExecStart=/usr/bin/node /opt/ciso-assistant/frontend/build
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

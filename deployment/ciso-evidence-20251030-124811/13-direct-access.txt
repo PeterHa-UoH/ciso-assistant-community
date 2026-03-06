@@ -1,0 +1,26 @@
+=== Direct to Gunicorn (8000) ===
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Thu, 30 Oct 2025 12:48:14 GMT
+Connection: close
+Content-Type: application/json
+Vary: Accept, Cookie, Accept-Language
+Allow: GET, OPTIONS
+X-Frame-Options: DENY
+Content-Length: 80
+Content-Language: en
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+Set-Cookie: csrftoken=MOLj2nMsZUqVyMtRQPBG7gvdrgVRKMdT; expires=Thu, 29 Oct 2026 12:48:14 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+
+{"csrfToken":"iAkdWXiVAdIEeEa9guaIm3GfpuVE1vQ6UeVmOaUdpXYpCgtQW9Bej91iGAGlB7TP"}
+=== Direct to Frontend Node (3030) ===
+HTTP/1.1 500 Internal Server Error
+content-length: 28
+content-type: application/json
+Date: Thu, 30 Oct 2025 12:48:14 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+
+{"message":"Internal Error"}

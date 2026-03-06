@@ -1,0 +1,100 @@
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:     at async ensureCsrfToken (file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:87:22)
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:     at async file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:130:3
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:     at async paraglideMiddleware (file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:60:20) {
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:   [cause]: TypeError: Invalid URL
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at new URL (node:internal/url:806:29)
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at new Request (node:internal/deps/undici/undici:9586:25)
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at fetch (node:internal/deps/undici/undici:10315:25)
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at fetch (node:internal/deps/undici/undici:13508:10)
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at fetch (node:internal/bootstrap/web/exposed-window-or-worker:72:12)
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at ensureCsrfToken (file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:87:28)
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:130:9
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:60:95
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at AsyncLocalStorage.run (node:async_hooks:346:14)
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:       at paraglideMiddleware (file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:60:51) {
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:     code: 'ERR_INVALID_URL',
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:     input: '/api/csrf/'
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]:   }
+Oct 30 12:41:04 ip-10-0-3-247.ap-southeast-1.compute.internal node[3816]: }
+Oct 30 12:41:37 ip-10-0-3-247.ap-southeast-1.compute.internal systemd[1]: Stopping ciso-frontend-node.service - CISO Assistant Frontend (SvelteKit adapter-node)...
+Oct 30 12:41:37 ip-10-0-3-247.ap-southeast-1.compute.internal systemd[1]: ciso-frontend-node.service: Deactivated successfully.
+Oct 30 12:41:37 ip-10-0-3-247.ap-southeast-1.compute.internal systemd[1]: Stopped ciso-frontend-node.service - CISO Assistant Frontend (SvelteKit adapter-node).
+Oct 30 12:41:37 ip-10-0-3-247.ap-southeast-1.compute.internal systemd[1]: ciso-frontend-node.service: Consumed 1.354s CPU time.
+Oct 30 12:41:37 ip-10-0-3-247.ap-southeast-1.compute.internal systemd[1]: Started ciso-frontend-node.service - CISO Assistant Frontend (SvelteKit adapter-node).
+Oct 30 12:41:37 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: Listening on http://0.0.0.0:3030
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: TypeError: fetch failed
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at node:internal/deps/undici/undici:13510:13
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async resolve2 (file:///opt/ciso-assistant/frontend/build/server/index.js:4002:14)
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:167:10
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async paraglideMiddleware (file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:60:20)
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async respond (file:///opt/ciso-assistant/frontend/build/server/index.js:3807:22)
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async internal_fetch (file:///opt/ciso-assistant/frontend/build/server/index.js:3565:20)
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async fetch (file:///opt/ciso-assistant/frontend/build/server/index.js:3518:26) {
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   [cause]: Error: connect ECONNREFUSED 13.251.14.119:443
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     errno: -111,
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     code: 'ECONNREFUSED',
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     syscall: 'connect',
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     address: '13.251.14.119',
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     port: 443
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   }
+Oct 30 12:42:06 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: }
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: TypeError: fetch failed
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at node:internal/deps/undici/undici:13510:13
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async resolve2 (file:///opt/ciso-assistant/frontend/build/server/index.js:4002:14)
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:167:10
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async paraglideMiddleware (file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:60:20)
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async respond (file:///opt/ciso-assistant/frontend/build/server/index.js:3807:22)
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async internal_fetch (file:///opt/ciso-assistant/frontend/build/server/index.js:3565:20)
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async fetch (file:///opt/ciso-assistant/frontend/build/server/index.js:3518:26) {
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   [cause]: Error: connect ECONNREFUSED 13.251.14.119:443
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     errno: -111,
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     code: 'ECONNREFUSED',
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     syscall: 'connect',
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     address: '13.251.14.119',
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     port: 443
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   }
+Oct 30 12:42:23 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: }
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: TypeError: Failed to parse URL from /api/csrf/
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at node:internal/deps/undici/undici:13510:13
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async getCsrfToken (file:///opt/ciso-assistant/frontend/build/server/chunks/115-Dn25EK1M.js:23:22)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async file:///opt/ciso-assistant/frontend/build/server/chunks/115-Dn25EK1M.js:31:1 {
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   [cause]: TypeError: Invalid URL
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at new URL (node:internal/url:806:29)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at new Request (node:internal/deps/undici/undici:9586:25)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at fetch (node:internal/deps/undici/undici:10315:25)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at fetch (node:internal/deps/undici/undici:13508:10)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at fetch (node:internal/bootstrap/web/exposed-window-or-worker:72:12)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at getCsrfToken (file:///opt/ciso-assistant/frontend/build/server/chunks/115-Dn25EK1M.js:23:28)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at file:///opt/ciso-assistant/frontend/build/server/chunks/115-Dn25EK1M.js:31:7
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at ModuleJob.run (node:internal/modules/esm/module_job:325:25)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at async ModuleLoader.import (node:internal/modules/esm/loader:606:24)
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at async Promise.all (index 1) {
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     code: 'ERR_INVALID_URL',
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     input: '/api/csrf/'
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   }
+Oct 30 12:42:29 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: }
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: TypeError: fetch failed
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at node:internal/deps/undici/undici:13510:13
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async resolve2 (file:///opt/ciso-assistant/frontend/build/server/index.js:4002:14)
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:167:10
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async paraglideMiddleware (file:///opt/ciso-assistant/frontend/build/server/chunks/hooks.server-DJq4WHbi.js:60:20)
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async respond (file:///opt/ciso-assistant/frontend/build/server/index.js:3807:22)
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async internal_fetch (file:///opt/ciso-assistant/frontend/build/server/index.js:3565:20)
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     at async fetch (file:///opt/ciso-assistant/frontend/build/server/index.js:3518:26) {
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   [cause]: Error: connect ECONNREFUSED 13.251.14.119:443
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     errno: -111,
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     code: 'ECONNREFUSED',
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     syscall: 'connect',
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     address: '13.251.14.119',
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     port: 443
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   }
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: }

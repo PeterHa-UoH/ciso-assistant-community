@@ -1,0 +1,25 @@
+[Unit]
+Description=CISO Assistant Backend (Gunicorn)
+After=network.target postgresql.service
+Requires=postgresql.service
+
+[Service]
+Type=simple
+User=cisoapp
+Group=cisoapp
+WorkingDirectory=/opt/ciso-assistant/backend
+
+# Nạp biến từ .env để systemd có sẵn (script cũng sẽ source thêm 1 lần)
+EnvironmentFile=/opt/ciso-assistant/backend/.env
+
+# Ghi lại environment mà systemd thấy trước khi chạy ExecStart
+ExecStartPre=/bin/bash -lc 'env | sort > /opt/ciso-assistant/logs/systemd.env'
+
+# CHẠY SCRIPT (đây là điểm mấu chốt)
+ExecStart=/opt/ciso-assistant/start-backend.sh
+
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

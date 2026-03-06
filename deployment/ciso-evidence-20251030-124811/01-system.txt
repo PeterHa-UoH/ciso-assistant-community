@@ -1,0 +1,5 @@
+Date: Thu Oct 30 12:48:11 UTC 2025
+Hostname: ip-10-0-3-247.ap-southeast-1.compute.internal
+Public IP: 13.251.14.119
+Public DNS: ec2-13-251-14-119.ap-southeast-1.compute.amazonaws.com
+Private IP: 10.0.3.247

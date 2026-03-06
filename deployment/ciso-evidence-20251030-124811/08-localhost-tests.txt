@@ -1,0 +1,34 @@
+=== CSRF Endpoint ===
+HTTP/1.1 200 OK
+Allow: GET, OPTIONS
+Content-Language: en
+Content-Length: 80
+Content-Type: application/json
+Cross-Origin-Opener-Policy: same-origin
+Date: Thu, 30 Oct 2025 12:48:12 GMT
+Referrer-Policy: same-origin
+Server: gunicorn
+Set-Cookie: csrftoken=yFrx5Rr8423ZZeAAJT4wb25G73DJVv2K; expires=Thu, 29 Oct 2026 12:48:12 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+Vary: Accept, Cookie, Accept-Language
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+{"csrfToken":"oH1zF2POL8QIz0eHdIutj5YB9UfTAmHLMciWAJ6MF0Jxo4E7MroPkXT76NIslHzl"}
+=== Login Test (localhost) ===
+HTTP/1.1 400 Bad Request
+Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private
+Content-Language: en
+Content-Length: 164
+Content-Type: application/json
+Cross-Origin-Opener-Policy: same-origin
+Date: Thu, 30 Oct 2025 12:48:12 GMT
+Expires: Thu, 30 Oct 2025 12:48:12 GMT
+Referrer-Policy: same-origin
+Server: gunicorn
+Vary: Accept-Language, Cookie
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+{"status": 400, "errors": [{"message": "The email address and/or password you specified are not correct.", "code": "email_password_mismatch", "param": "password"}]}

@@ -1,0 +1,28 @@
+:80 {
+	encode gzip
+
+	# 1) API -> Django
+	handle /api/* {
+		reverse_proxy 127.0.0.1:8000 {
+			header_up Host {http.request.host}
+			header_up X-Forwarded-Proto {http.request.scheme}
+			header_up X-Forwarded-For {http.request.remote}
+			header_up Authorization {http.request.header.Authorization}
+		}
+	}
+
+	# 2) (Tuỳ chọn) phục vụ static Django nếu có
+	handle /static* {
+		root * /opt/ciso-assistant/backend
+		file_server
+	}
+	handle /staticfiles* {
+		root * /opt/ciso-assistant/backend
+		file_server
+	}
+
+	# 3) Còn lại -> Frontend Node (SvelteKit adapter-node)
+	handle {
+		reverse_proxy 127.0.0.1:3030
+	}
+}

@@ -1,0 +1,10 @@
+83 objects imported automatically (use -v 2 for details).
+
+=== Django Settings ===
+DEBUG: False
+ALLOWED_HOSTS: ['localhost', '127.0.0.1', 'host.docker.internal']
+CSRF_TRUSTED_ORIGINS: ['http://18.139.227.25']
+CSRF_COOKIE_SECURE: False
+SESSION_COOKIE_SECURE: False
+CSRF_COOKIE_HTTPONLY: False
+CSRF_COOKIE_SAMESITE: Lax

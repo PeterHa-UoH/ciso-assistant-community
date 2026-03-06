@@ -1,0 +1,187 @@
+version: '3.8'
+
+services:
+  backend:
+    container_name: backend
+    image: ghcr.io/intuitem/ciso-assistant-community/backend:latest
+    pull_policy: always
+    restart: always
+    environment:
+      - ALLOWED_HOSTS=backend,localhost,${INTERNAL_IP},${PUBLIC_IP},${INSTANCE_DNS}
+      - CISO_ASSISTANT_URL=${CISO_ASSISTANT_URL}
+      - DJANGO_DEBUG=${DJANGO_DEBUG:-False}
+      - AUTH_TOKEN_TTL=7200
+      # Optional: S3 configuration
+      - USE_S3=${USE_S3:-False}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_STORAGE_BUCKET_NAME=${AWS_STORAGE_BUCKET_NAME:-}
+      - AWS_S3_ENDPOINT_URL=${AWS_S3_ENDPOINT_URL:-}
+      # Optional: Email configuration
+      - EMAIL_HOST=${EMAIL_HOST:-}
+      - EMAIL_PORT=${EMAIL_PORT:-587}
+      - EMAIL_USE_TLS=${EMAIL_USE_TLS:-True}
+      - EMAIL_HOST_USER=${EMAIL_HOST_USER:-}
+      - EMAIL_HOST_PASSWORD=${EMAIL_HOST_PASSWORD:-}
+      - DEFAULT_FROM_EMAIL=${DEFAULT_FROM_EMAIL:-}
+      # Initial superuser email
+      - CISO_SUPERUSER_EMAIL=${CISO_SUPERUSER_EMAIL:-admin@localhost}
+    volumes:
+      - ./db:/code/db
+      - ./logs:/code/logs
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://backend:8000/api/build || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 100s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  huey:
+    container_name: huey
+    image: ghcr.io/intuitem/ciso-assistant-community/backend:latest
+    pull_policy: always
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: always
+    environment:
+      - ALLOWED_HOSTS=backend,localhost,${INTERNAL_IP},${PUBLIC_IP},${INSTANCE_DNS}
+      - CISO_ASSISTANT_URL=${CISO_ASSISTANT_URL}
+      - DJANGO_DEBUG=False
+      - USE_S3=${USE_S3:-False}
+      - AWS_ACCESS_KEY_ID=${AWS_ACCESS_KEY_ID:-}
+      - AWS_SECRET_ACCESS_KEY=${AWS_SECRET_ACCESS_KEY:-}
+      - AWS_STORAGE_BUCKET_NAME=${AWS_STORAGE_BUCKET_NAME:-}
+      - AWS_S3_ENDPOINT_URL=${AWS_S3_ENDPOINT_URL:-}
+    volumes:
+      - ./db:/code/db
+      - ./logs:/code/logs
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        poetry run python manage.py run_huey -w 2 --scheduler-interval 60
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  frontend:
+    container_name: frontend
+    environment:
+      - PUBLIC_BACKEND_API_URL=http://backend:8000/api
+      - PUBLIC_BACKEND_API_EXPOSED_URL=${CISO_ASSISTANT_URL}/api
+      - PROTOCOL_HEADER=x-forwarded-proto
+      - HOST_HEADER=x-forwarded-host
+      - ORIGIN=${CISO_ASSISTANT_URL}
+    image: ghcr.io/intuitem/ciso-assistant-community/frontend:latest
+    pull_policy: always
+    restart: always
+    depends_on:
+      backend:
+        condition: service_healthy
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    container_name: caddy
+    image: caddy:2.10.0
+    environment:
+      - CISO_ASSISTANT_URL=${CISO_ASSISTANT_URL}
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+    ports:
+      - "${LISTEN_PORT:-8443}:8443"
+    volumes:
+      - ./caddy_data:/data
+      - ./logs/caddy:/var/log/caddy
+    command: |
+      sh -c 'echo $$CISO_ASSISTANT_URL "{
+      reverse_proxy /api/* backend:8000 {
+        header_up Host {http.reverse_proxy.upstream.hostport}
+        header_up X-Real-IP {http.reverse_proxy.upstream.connected.remote_port}
+        header_up X-Forwarded-For {http.reverse_proxy.upstream.connected.remote_addr}
+        header_up X-Forwarded-Proto {http.request.tls.version}
+      }
+      reverse_proxy /* frontend:3000 {
+        header_up Host {http.reverse_proxy.upstream.hostport}
+        header_up X-Real-IP {http.reverse_proxy.upstream.connected.remote_port}
+        header_up X-Forwarded-For {http.reverse_proxy.upstream.connected.remote_addr}
+        header_up X-Forwarded-Proto {http.request.tls.version}
+      }
+      # Cloud SSL/TLS configuration
+      tls internal {
+        on_demand
+      }
+      log {
+        output file /var/log/caddy/access.log
+        format json
+      }
+      }" > Caddyfile && caddy run'
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # Optional: Kafka dispatcher for advanced use cases
+  dispatcher:
+    container_name: dispatcher
+    image: ghcr.io/intuitem/ciso-assistant-community/backend:latest
+    pull_policy: always
+    profiles:
+      - dispatcher
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: always
+    environment:
+      - ALLOWED_HOSTS=backend,localhost,${INTERNAL_IP},${PUBLIC_IP},${INSTANCE_DNS}
+      - CISO_ASSISTANT_URL=${CISO_ASSISTANT_URL}
+      - DJANGO_DEBUG=False
+      - KAFKA_BOOTSTRAP_SERVERS=${KAFKA_BOOTSTRAP_SERVERS:-localhost:9092}
+      - S3_URL=${S3_URL:-http://localhost:9000}
+      - S3_ACCESS_KEY=${S3_ACCESS_KEY:-}
+      - S3_SECRET_KEY=${S3_SECRET_KEY:-}
+    volumes:
+      - ./db:/code/db
+      - ./kafka_data:/data/kafka
+      - ./logs:/code/logs
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        poetry run python -m dispatcher.main
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  db:
+    driver: local
+  caddy_data:
+    driver: local
+  kafka_data:
+    driver: local
+  logs:
+    driver: local
+
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

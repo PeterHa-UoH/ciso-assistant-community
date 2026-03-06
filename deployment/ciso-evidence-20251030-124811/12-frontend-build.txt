@@ -1,0 +1,42 @@
+=== Build Directory ===
+total 76K
+drwxr-xr-x.  4 root    root      98 Oct 30 12:27 .
+drwxr-xr-x. 14 cisoapp cisoapp  16K Oct 30 12:26 ..
+drwxr-xr-x.  4 root    root      51 Oct 30 12:26 client
+-rw-r--r--.  1 root    root     931 Oct 30 12:27 env.js
+-rw-r--r--.  1 root    root     37K Oct 30 12:27 handler.js
+-rw-r--r--.  1 root    root    9.4K Oct 30 12:27 index.js
+drwxr-xr-x.  3 root    root      98 Oct 30 12:27 server
+-rw-r--r--.  1 root    root     726 Oct 30 12:27 shims.js
+
+=== Package.json ===
+{
+	"name": "frontend",
+	"version": "0.0.1",
+	"private": true,
+	"scripts": {
+		"prepare": "svelte-kit sync",
+		"dev": "vite dev",
+		"build": "paraglide-js compile --project ./project.inlang && vite build",
+		"preview": "vite preview",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+		"test": "vitest",
+		"test:ci": "vitest run",
+		"test:ui": "vitest --ui",
+		"test:e2e": "ARGS=\"$npm_config_args\" docker compose -f ./tests/docker-compose.e2e-tests.yml up --force-recreate --build -V",
+		"coverage": "vitest run --coverage",
+		"lint": "prettier --check . && eslint .",
+		"format": "prettier --write .",
+		"postinstall": "paraglide-js compile --project ./project.inlang",
+		"storybook": "storybook dev -p 6006",
+		"build-storybook": "storybook build"
+	},
+	"devDependencies": {
+		"@inlang/paraglide-js": "^2.1.0",
+		"@inlang/plugin-message-format": "^2.2.0",
+		"@playwright/test": "^1.53.1",
+		"@skeletonlabs/skeleton": "^3.1.3",
+		"@skeletonlabs/skeleton-svelte": "^1.2.3",
+		"@storybook/addon-essentials": "^8.6.14",
+		"@storybook/addon-interactions": "^8.6.14",

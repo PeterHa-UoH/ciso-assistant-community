@@ -1,0 +1,90 @@
+================================================================================
+CISO ASSISTANT EC2 - LOGIN FIX PACKAGE
+================================================================================
+
+Problem: Login button doesn't redirect after clicking
+Root Cause: Cookies with secure:true don't work on HTTP (need secure:false)
+
+IMPORTANT: Build requires 4GB swap memory (handled automatically)
+
+================================================================================
+QUICK START (FASTEST)
+================================================================================
+
+Open: QUICK_START_FIX.md
+Just copy/paste ONE command into SSM - handles everything automatically!
+
+================================================================================
+FILES IN THIS PACKAGE
+================================================================================
+
+1. QUICK_START_FIX.md
+   → START HERE - One copy/paste command for SSM
+   → Handles swap, build, cleanup automatically
+   → Fastest solution (3-5 minutes total)
+
+2. fix-login-cookies-http.sh
+   → Full featured script with verbose output
+   → Color-coded progress messages
+   → Best for troubleshooting
+   → Run: sudo bash fix-login-cookies-http.sh
+
+3. fix-login-one-liner.sh  
+   → Compact version of #2
+   → Same functionality, less output
+   → Run: sudo bash fix-login-one-liner.sh
+
+4. FIX_LOGIN_README.md
+   → Complete documentation
+   → All options explained
+   → Technical details
+   → Rollback instructions
+
+5. CISO-Assistant_Runbook-Postmortem.md
+   → Complete system documentation
+   → Previous issues and solutions
+   → Architecture overview
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+For AWS SSM Manager execution:
+→ Use QUICK_START_FIX.md (copy/paste method)
+→ Takes 3-5 minutes
+→ Zero manual intervention needed
+
+For local SSH access:
+→ Upload fix-login-cookies-http.sh
+→ Run: sudo bash fix-login-cookies-http.sh
+→ Get detailed progress output
+
+================================================================================
+WHAT GETS FIXED
+================================================================================
+
+✓ Automatic 4GB swap creation (if needed)
+✓ Cookie secure flag: true → false (5 instances)
+✓ Frontend rebuild with proper memory settings
+✓ Service restart
+✓ Automatic cleanup of temporary swap
+
+================================================================================
+AFTER RUNNING THE FIX
+================================================================================
+
+1. Clear browser cache/cookies for your EC2 site
+2. Login with: admin3@example.com / 123456  
+3. Should redirect to /analytics successfully
+
+================================================================================
+NEED HELP?
+================================================================================
+
+Check logs:
+  sudo journalctl -u ciso-frontend-node -n 100 --no-pager
+  sudo journalctl -u ciso-backend -n 100 --no-pager
+
+See FIX_LOGIN_README.md for complete troubleshooting guide.
+
+================================================================================

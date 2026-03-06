@@ -1,0 +1,20 @@
+● ciso-frontend-node.service - CISO Assistant Frontend (SvelteKit adapter-node)
+     Loaded: loaded (/etc/systemd/system/ciso-frontend-node.service; enabled; preset: disabled)
+     Active: active (running) since Thu 2025-10-30 12:41:37 UTC; 6min ago
+   Main PID: 3985 (node)
+      Tasks: 11 (limit: 9341)
+     Memory: 111.8M
+        CPU: 1.462s
+     CGroup: /system.slice/ciso-frontend-node.service
+             └─3985 /usr/bin/node /opt/ciso-assistant/frontend/build
+
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   [cause]: Error: connect ECONNREFUSED 13.251.14.119:443
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at TCPConnectWrap.afterConnect [as oncomplete] (node:net:1611:16)
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:       at TCPConnectWrap.callbackTrampoline (node:internal/async_hooks:130:17) {
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     errno: -111,
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     code: 'ECONNREFUSED',
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     syscall: 'connect',
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     address: '13.251.14.119',
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:     port: 443
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]:   }
+Oct 30 12:42:40 ip-10-0-3-247.ap-southeast-1.compute.internal node[3985]: }

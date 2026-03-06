@@ -1,0 +1,23 @@
+{
+  "application": "CISO Assistant Community",
+  "version": "latest",
+  "package_date": "2025-10-28T21:28:23+07:00",
+  "package_timestamp": "20251028_212822",
+  "supported_platforms": ["amazon_linux_2023", "ubuntu_22.04", "rhel_9"],
+  "requirements": {
+    "docker": ">=20.10",
+    "docker_compose": ">=2.0",
+    "memory": ">=4GB",
+    "disk": ">=20GB"
+  },
+  "ports": {
+    "https": 8443,
+    "api": 8000,
+    "frontend": 3000
+  },
+  "default_config": {
+    "database": "sqlite",
+    "proxy": "caddy",
+    "ssl": "self_signed"
+  }
+}

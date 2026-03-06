@@ -1,0 +1,54 @@
+Testing with IP: 13.251.14.119
+Testing with DNS: ec2-13-251-14-119.ap-southeast-1.compute.amazonaws.com
+
+=== CSRF Endpoint (Public IP) ===
+HTTP/1.1 200 OK
+Allow: GET, OPTIONS
+Content-Language: en
+Content-Length: 80
+Content-Type: application/json
+Cross-Origin-Opener-Policy: same-origin
+Date: Thu, 30 Oct 2025 12:48:12 GMT
+Referrer-Policy: same-origin
+Server: gunicorn
+Set-Cookie: csrftoken=a8wbtL1MADy8ZoONTgbhkUHdyp5jNYGS; expires=Thu, 29 Oct 2026 12:48:12 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+Vary: Accept, Cookie, Accept-Language
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+{"csrfToken":"j8zY9iYPiFkI19IzAubEDfDyg1Ww7cUCj6VZsTPrI8IGQnmcjAcLNZaBEgRFK0qk"}
+=== CSRF Endpoint (Public DNS) ===
+HTTP/1.1 200 OK
+Allow: GET, OPTIONS
+Content-Language: en
+Content-Length: 80
+Content-Type: application/json
+Cross-Origin-Opener-Policy: same-origin
+Date: Thu, 30 Oct 2025 12:48:12 GMT
+Referrer-Policy: same-origin
+Server: gunicorn
+Set-Cookie: csrftoken=Qw8fpC1zB5V4DlhDxJIVZlOqIb7Nhx2t; expires=Thu, 29 Oct 2026 12:48:12 GMT; Max-Age=31449600; Path=/; SameSite=Lax
+Vary: Accept, Cookie, Accept-Language
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+{"csrfToken":"ME7jOXJgm78atRlhunv1QOUK0Qk1hrqys05o3pAFN2T4W2sKRW3MFZy0yRhEoOiR"}
+=== Login Test (Public IP) ===
+HTTP/1.1 400 Bad Request
+Cache-Control: max-age=0, no-cache, no-store, must-revalidate, private
+Content-Language: en
+Content-Length: 164
+Content-Type: application/json
+Cross-Origin-Opener-Policy: same-origin
+Date: Thu, 30 Oct 2025 12:48:12 GMT
+Expires: Thu, 30 Oct 2025 12:48:12 GMT
+Referrer-Policy: same-origin
+Server: gunicorn
+Vary: Accept-Language, Cookie
+Via: 1.1 Caddy
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+
+{"status": 400, "errors": [{"message": "The email address and/or password you specified are not correct.", "code": "email_password_mismatch", "param": "password"}]}

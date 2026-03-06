@@ -1,0 +1,17 @@
+● ciso-backend.service - CISO Assistant Backend (Gunicorn)
+     Loaded: loaded (/etc/systemd/system/ciso-backend.service; enabled; preset: disabled)
+    Drop-In: /etc/systemd/system/ciso-backend.service.d
+             └─override.conf
+     Active: active (running) since Thu 2025-10-30 12:06:32 UTC; 41min ago
+   Main PID: 1798 (python)
+      Tasks: 10 (limit: 9341)
+     Memory: 720.4M
+        CPU: 24.161s
+     CGroup: /system.slice/ciso-backend.service
+             ├─1798 /home/cisoapp/.cache/pypoetry/virtualenvs/ciso-assistant-community-EuFQYOLH-py3.11/bin/python -m gunicorn --chdir /opt/ciso-assistant/backend/ciso_assistant --bind 127.0.0.1:8000 --workers 3 --timeout 100 --keep-alive 30 --limit-request-line 5120 --access-logfile /opt/ciso-assistant/logs/gunicorn-access.log --error-logfile /opt/ciso-assistant/logs/gunicorn-error.log --log-level info ciso_assistant.wsgi:application
+             ├─1940 /home/cisoapp/.cache/pypoetry/virtualenvs/ciso-assistant-community-EuFQYOLH-py3.11/bin/python -m gunicorn --chdir /opt/ciso-assistant/backend/ciso_assistant --bind 127.0.0.1:8000 --workers 3 --timeout 100 --keep-alive 30 --limit-request-line 5120 --access-logfile /opt/ciso-assistant/logs/gunicorn-access.log --error-logfile /opt/ciso-assistant/logs/gunicorn-error.log --log-level info ciso_assistant.wsgi:application
+             ├─1941 /home/cisoapp/.cache/pypoetry/virtualenvs/ciso-assistant-community-EuFQYOLH-py3.11/bin/python -m gunicorn --chdir /opt/ciso-assistant/backend/ciso_assistant --bind 127.0.0.1:8000 --workers 3 --timeout 100 --keep-alive 30 --limit-request-line 5120 --access-logfile /opt/ciso-assistant/logs/gunicorn-access.log --error-logfile /opt/ciso-assistant/logs/gunicorn-error.log --log-level info ciso_assistant.wsgi:application
+             └─1942 /home/cisoapp/.cache/pypoetry/virtualenvs/ciso-assistant-community-EuFQYOLH-py3.11/bin/python -m gunicorn --chdir /opt/ciso-assistant/backend/ciso_assistant --bind 127.0.0.1:8000 --workers 3 --timeout 100 --keep-alive 30 --limit-request-line 5120 --access-logfile /opt/ciso-assistant/logs/gunicorn-access.log --error-logfile /opt/ciso-assistant/logs/gunicorn-error.log --log-level info ciso_assistant.wsgi:application
+
+Oct 30 12:06:31 ip-10-0-3-247.ap-southeast-1.compute.internal systemd[1]: Starting ciso-backend.service - CISO Assistant Backend (Gunicorn)...
+Oct 30 12:06:32 ip-10-0-3-247.ap-southeast-1.compute.internal systemd[1]: Started ciso-backend.service - CISO Assistant Backend (Gunicorn).
